@@ -12,6 +12,7 @@ Repositório com os trabalhos e atividades práticas da disciplina de Informáti
 | **4. Empresas Multimodais e Perguntas** | Análise dos dados de empresas habilitadas como Operador de Transporte Multimodal por meio de perguntas e visualizações. | Power BI | ✅ Concluída |
 | **5. Dados Abertos: Análise no Power BI** | Reaproveitamento do dataset de Autos de Infração Ambiental, com as mesmas 5 perguntas respondidas por meio de um dashboard interativo. | Power BI | ✅ Concluída |
 | **6. Dados Abertos: Power BI com imagens** | análise de dados de biomas brasileiros, com perguntas e uma tabela interativa com imagens.| Power BI | ✅ Concluída |
+| **7. Regressão linear, uso de IA e visualizações** | Dashboard de expectativa de vida (Our World in Data) e regressão linear entre horas de estudo e nota da prova, feita no Excel e no Google Colab e depois comparada. | Power BI, Excel, Google Colab | ✅ Concluída |
 
 ## Estrutura do repositório
 
@@ -25,8 +26,14 @@ Repositório com os trabalhos e atividades práticas da disciplina de Informáti
 │   ├── Atividade_Inicial_de_2_Perguntas.xlsx
 │   ├── Planilhas_Eletrônicas_e_dados_abertos_de_5_perguntas.xlsx
 │   ├── 4.Empresas Multimodais+Perguntas.pbix
-│   └── Dados_abertos_5_perguntas.pbix
-│   └── Biomas_Brasileiros_Dados_Abertos_Com_Imagens.pbit
+│   ├── Dados_abertos_5_perguntas.pbix
+│   ├── Biomas_Brasileiros_Dados_Abertos_Com_Imagens.pbit
+│   ├── Expectativa_de_Vida1.pbix
+│   └── Regressao_Horas.xlsx
+│
+└── Google Colab/
+    └── Colab_Regressao.ipynb
+
 
 ```
 
@@ -211,3 +218,83 @@ O painel também tem uma caixa de texto com o título "BIOMAS BRASILEIROS" sobre
 - `Visuais` — cartão, barras, pizza, segmentação e tabela com imagens.
 ---
 
+## 7. Regressão linear, uso de IA e visualizações
+
+<img width="1295" height="723" alt="image" src="https://github.com/user-attachments/assets/7979407b-319d-4e48-86ca-470c5ecf129b" />
+
+
+Atividade em três partes: um dashboard de expectativa de vida no Power BI, uma regressão linear entre horas de estudo e nota da prova no Excel e a mesma regressão no Google Colab, seguida da comparação dos dois modelos.
+
+### Parte 1 — Dashboard de expectativa de vida (Power BI)
+
+**Fonte dos dados:** [Our World in Data – Life expectancy](https://ourworldindata.org/grapher/life-expectancy.csv)
+
+**Arquivo:** `Expectativa_de_Vida1.pbix`
+
+**Visuais utilizados:**
+
+1. **Expectativa de vida por país (2023)** — `MAPA PREENCHIDO` → país (`Code`), com a expectativa de vida na dica de ferramenta.
+2. **Evolução da expectativa de vida no Mundo** — `GRÁFICO DE COLUNAS` → Ano × Expectativa de vida.
+3. **Expectativa de vida ao longo do tempo (Brasil, EUA, Japão e Mundo)** — `GRÁFICO DE LINHAS` → Ano × Expectativa de vida, uma linha por país/região.
+4. **Top 10 países com maior expectativa de vida (último ano)** — `GRÁFICO DE BARRAS` → País × Expectativa de vida.
+5. **Cartões** — `Expectativa Mundo`, `Expectativa Brasil` e `Ultimo Ano` (medidas criadas no modelo).
+6. **Filtros** — `SEGMENTAÇÃO DE DADOS` por país (`Entity`) e por ano (`Year`).
+
+O painel também tem uma caixa de texto com o título "Expectativa de Vida no Mundo: Evolução, Ranking e Mapa por País" e um tema de cores personalizado.
+
+### Parte 2 — Gráfico de dispersão e regressão no Excel
+
+<img width="1489" height="671" alt="image" src="https://github.com/user-attachments/assets/1790a2d0-0eee-4c54-aa5f-7a48f7c542aa" />
+
+
+**Fonte dos dados:** [student_exam_scores.csv](https://github.com/Sainathmudigonda/Student-Result-Analysis/blob/main/student_exam_scores.csv) — 200 alunos, com horas de estudo, horas de sono, frequência, notas anteriores e nota da prova.
+
+**Arquivo:** `Regressao_Horas.xlsx`
+
+* **Gráfico de dispersão:** eixo X = `hours_studied` (horas de estudo) e eixo Y = `exam_score` (nota da prova).
+* **Regressão linear** calculada na própria planilha (aba `Dados`):
+
+| Resultado | Valor |
+|---|---|
+| Inclinação (b) | 1,634 |
+| Intercepto (a) | 23,618 |
+| R² | 0,603 |
+| Nº de alunos | 200 |
+
+**Equação da reta:** `nota = 23,62 + 1,634 × horas de estudo`
+
+**Mais horas de estudo estão associadas a notas maiores?**
+→ **Sim.** A inclinação é positiva: em média, cada hora a mais de estudo está associada a cerca de **1,63 ponto** a mais na nota. O R² de 0,60 indica que aproximadamente 60% da variação das notas é explicada pelas horas de estudo (correlação r ≈ 0,78, positiva e forte). Os outros 40% dependem de outros fatores, como notas anteriores e frequência. Vale lembrar que isso mostra uma **associação**, não prova que estudar mais é a única causa da nota maior.
+
+### Parte 3 — Regressão linear no Google Colab
+
+<img width="669" height="741" alt="image" src="https://github.com/user-attachments/assets/bc1ed3e6-9fec-4a8b-9b82-164a88a7342c" />
+
+
+**Arquivo:** `Colab_Regressao.ipynb`
+
+O notebook lê o mesmo CSV direto do GitHub e ajusta um modelo de regressão linear simples:
+
+* `pandas` — leitura e organização dos dados.
+* `sklearn.linear_model.LinearRegression` — ajuste do modelo (X = `hours_studied`, y = `exam_score`).
+* `matplotlib` — gráfico de dispersão com a reta de regressão em vermelho.
+* Saídas impressas: inclinação, intercepto e R².
+
+### Comparação: os dois modelos são iguais?
+
+**Sim.** Excel e Colab usam os mesmos dados e o mesmo método (mínimos quadrados ordinários), então encontram a mesma reta: inclinação ≈ 1,634, intercepto ≈ 23,62 e R² ≈ 0,60. A diferença está só na ferramenta:
+
+| | Excel | Google Colab |
+|---|---|---|
+| Forma de trabalho | Interface visual, fórmulas e gráfico de dispersão | Código em Python |
+| Cálculo | Funções da planilha | `LinearRegression` (scikit-learn) |
+| Vantagem | Rápido de montar e de visualizar | Reproduzível e fácil de estender para mais variáveis |
+
+### Ferramentas utilizadas
+
+* `Power BI Desktop` — dashboard com mapa, gráficos, cartões e segmentações.
+* `Excel` — gráfico de dispersão e cálculo da regressão.
+* `Google Colab (Python)` — `pandas`, `scikit-learn` e `matplotlib`.
+* `IA (Claude)` — apoio no colab.
+
+---
